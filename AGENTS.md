@@ -46,7 +46,11 @@ Include files that a new user or contributor needs to understand, build, test, o
 
 ## Connect local resources
 
-Preserve the four relative symlinks in the local checkout. Keep each link untracked and covered by the repository's `.gitignore`.
+Use the Git root as the base for project resource paths. Code, scripts, tests, and default configuration should access local inputs and outputs through stable paths inside the checkout. Avoid machine-specific absolute paths, traversal into the parent workspace, and assumptions about the names or locations of sibling projects.
+
+When resources live outside the checkout, map them into it with relative symlinks during local setup. Keep these links untracked and covered by `.gitignore`. Moving a resource should require updating only its mapping, with no changes to project code or commands.
+
+Preserve these four relative symlinks in the local checkout.
 
 | Repository link | Workspace target |
 | --- | --- |
@@ -55,9 +59,9 @@ Preserve the four relative symlinks in the local checkout. Keep each link untrac
 | `checkpoints` | `../checkpoints` |
 | `.venv` | `../.venv` |
 
-Use configuration or environment variables for additional local resources.
+For additional resources, reuse an existing mapped directory where possible. Use local configuration or environment variables to select paths within the checkout when needed. Document how to prepare the resources and recreate the mappings from a clean checkout.
 
-Keep research notes, papers, reference projects, archives, and this `AGENTS.md` outside the repository. Do not create repository symlinks to them. Tools that need these materials can read their external locations directly.
+Keep research notes, papers, reference projects, archives, and this `AGENTS.md` outside the repository. Do not create repository symlinks to them. Development tools may consult these materials directly. If the project needs code or data from a reference project at runtime, install the dependency or prepare the required assets under a mapped resource directory.
 
 Before creating or changing a link, inspect the existing entry and resolve its target. Preserve unrelated files and directories. When removing a link, remove only the link itself. Keep shared resources and historical snapshots safe from temporary writes.
 
